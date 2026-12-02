@@ -1,0 +1,202 @@
+/* =========================================================
+   Elite Code Academy — "noir" layer
+   Pure black background, neutral surfaces, a large outline
+   emblem behind the hero and a word-by-word reveal of the
+   first headline. Loaded last; delete this file and its <link>
+   (plus noir.js) to go back.
+   ========================================================= */
+
+:root {
+    --bg: #000;
+    --bg-soft: #050505;
+    --bg-deep: #000;
+    --surface: #0a0a0a;
+    --surface-raised: #101010;
+    --panel: #0a0a0a;
+    --panel-strong: #101010;
+    --hx-bg: #000;
+    --hx-card: #0a0a0a;
+    --hx-card-2: #111;
+}
+
+html, body { background: #000 !important; }
+body { background-image: none !important; }
+body::before { opacity: 0.03 !important; }
+body::after { background: radial-gradient(130% 90% at 50% 40%, transparent 60%, rgba(0, 0, 0, 0.6) 100%) !important; }
+
+.cx { --bg: #000; --card: #0a0a0a; --card2: #111; background: #000 !important; }
+.cx-sec { background: transparent !important; }
+
+/* Neutral surfaces instead of warm brown gradients */
+.cx-plan { background: linear-gradient(180deg, #111, #080808) !important; }
+.cx-plan.is-best { background: radial-gradient(90% 60% at 50% 0%, rgba(212, 175, 95, 0.10), transparent 70%), linear-gradient(180deg, #121212, #080808) !important; }
+.cx-frame { background: linear-gradient(180deg, #0d0d0d, #060606) !important; }
+.hx-card, .hx-plan, .hx-quote, .hx-value, .hx-course4, .hx-reel button { background: linear-gradient(180deg, #111, #090909) !important; }
+.hx-reel button[aria-pressed="true"] { background: linear-gradient(180deg, #161616, #0c0c0c) !important; }
+.site-nav-shell { background: rgba(0, 0, 0, 0.6) !important; }
+.footer, .site-footer { background: #000 !important; }
+
+/* ---------- Hero ---------- */
+
+.cx-hero {
+    background: #000 !important;
+    min-height: min(100svh, 900px);
+}
+
+.cx-hero > .cx-wrap::after { background: linear-gradient(180deg, transparent, #000) !important; }
+
+/* Large outline emblem behind the headline — the academy's { } mark */
+.cx-hero::before {
+    content: "{ }" !important;
+    display: block !important;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: -1;
+    transform: translate(-50%, -52%);
+    font-family: var(--font-serif, "Instrument Serif", Georgia, serif);
+    font-style: italic;
+    font-size: clamp(22rem, 62vw, 56rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(212, 175, 95, 0.16);
+    background: none !important;
+    opacity: 0;
+    pointer-events: none;
+    animation: nx-emblem 2.4s cubic-bezier(0.2, 0.7, 0.1, 1) 0.2s forwards;
+}
+
+.cx-hero::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 1 !important;
+    mix-blend-mode: normal !important;
+    background: radial-gradient(600px 360px at 50% 46%, rgba(212, 175, 95, 0.07), transparent 70%) !important;
+    pointer-events: none;
+}
+
+@keyframes nx-emblem {
+    from { opacity: 0; transform: translate(-50%, -48%) scale(0.96); }
+    to { opacity: 1; transform: translate(-50%, -52%) scale(1); }
+}
+
+/* Headline: each word sharpens out of a blur, one after another */
+.cx-hero h1.nx-ready { -webkit-text-fill-color: initial; background: none !important; }
+
+.nx-w {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(0.32em);
+    color: var(--text, #f2f2f0);
+    -webkit-text-fill-color: currentColor;
+    animation: nx-word 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) forwards;
+    animation-delay: calc(0.35s + var(--i) * 0.09s);
+    will-change: opacity, filter, transform;
+}
+
+.cx-hero h1 em .nx-w,
+.cx-hero h1 .nx-w.nx-accent {
+    color: var(--accent, #d4af5f);
+    -webkit-text-fill-color: currentColor;
+}
+
+@keyframes nx-word {
+    to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+/* A single soft light sweep across the gold words once they are in */
+.cx-hero h1 em {
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 240, 200, 0.55) 50%, transparent 70%) no-repeat;
+    background-size: 250% 100%;
+    background-position: 150% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: nx-sweep 1.6s ease-in-out forwards;
+    animation-delay: var(--nx-sweep, 1.8s);
+}
+
+@keyframes nx-sweep { to { background-position: -50% 0; } }
+
+/* Everything else in the hero follows the headline */
+.nx-follow {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: nx-follow 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) forwards;
+    animation-delay: var(--nx-d, 1.2s);
+}
+
+@keyframes nx-follow { to { opacity: 1; transform: none; } }
+
+/* Hero CTA buttons: thin ghost pill like the reference, gold primary stays */
+.cx-hero .btn-secondary {
+    background: rgba(255, 255, 255, 0.02) !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nx-w, .nx-follow, .cx-hero::before { animation: none !important; opacity: 1 !important; filter: none !important; transform: none !important; }
+    .cx-hero::before { transform: translate(-50%, -52%) !important; }
+}
+
+@media (max-width: 640px) {
+    .cx-hero::before { font-size: 26rem; -webkit-text-stroke-width: 1px; }
+}
+
+/* Fit: emblem fully visible and clearer; headline block clears the nav */
+.cx-hero { padding-top: clamp(7.5rem, 14vh, 10rem) !important; padding-bottom: clamp(4rem, 8vh, 6rem) !important; }
+.cx-hero::before {
+    font-size: clamp(16rem, 44vw, 40rem) !important;
+    -webkit-text-stroke: 1.5px rgba(212, 175, 95, 0.24) !important;
+    top: 54% !important;
+}
+.cx-hero h1.cx-h { font-size: clamp(2.6rem, 5.6vw, 4.9rem) !important; }
+@media (max-width: 640px) { .cx-hero::before { font-size: 19rem !important; } }
+
+/* Braces frame the headline from both sides instead of hiding behind it */
+.cx-hero::before {
+    content: "{\00a0}" !important;
+    font-size: clamp(18rem, 46vw, 44rem) !important;
+    word-spacing: 0 !important;
+    letter-spacing: 0.9em !important;
+    padding-left: 0.9em;
+    -webkit-text-stroke: 1.5px rgba(212, 175, 95, 0.28) !important;
+}
+@media (max-width: 640px) { .cx-hero::before { font-size: 20rem !important; letter-spacing: 0.35em !important; padding-left: 0.35em; } }
+
+/* Emblem v2: two real brace elements framing the headline */
+.cx-hero::before { content: none !important; display: none !important; animation: none !important; }
+.nx-emblem {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14rem, 50vw, 46rem);
+    pointer-events: none;
+    overflow: hidden;
+}
+.nx-emblem span {
+    font-family: var(--font-serif, "Instrument Serif", Georgia, serif);
+    font-style: italic;
+    font-size: clamp(16rem, min(70vh, 40vw), 36rem);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(212, 175, 95, 0.3);
+    opacity: 0;
+    animation: nx-brace-l 2.2s cubic-bezier(0.2, 0.7, 0.1, 1) 0.15s forwards;
+}
+.nx-emblem span + span { animation-name: nx-brace-r; }
+@keyframes nx-brace-l { from { opacity: 0; transform: translateX(6vw); } to { opacity: 1; transform: none; } }
+@keyframes nx-brace-r { from { opacity: 0; transform: translateX(-6vw); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+    .nx-emblem { gap: 62vw; }
+    .nx-emblem span { font-size: 22rem; -webkit-text-stroke-width: 1px; opacity: 0.6; }
+}
+@media (prefers-reduced-motion: reduce) { .nx-emblem span { animation: none !important; opacity: 1 !important; } }
